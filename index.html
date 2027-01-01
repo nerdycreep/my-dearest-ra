@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="color-scheme" content="only light">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>The Letter the Wind Took</title>
-<meta name="claude:search" content="A small romantic paper boat game. Steer a paper boat to catch four torn pieces of a letter, each with a pressed flower, then read the whole love letter.">
+<title>A River of Love Letters</title>
+<meta name="claude:search" content="A small romantic paper boat game. Steer a paper boat to catch four love capsules, each with a pressed flower, then read the final letter.">
 <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{--sky:#bcd6e6;--paper:#fffdf6;--ink:#27364f;--red:#c9485b;color-scheme:only light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -70,22 +70,31 @@ h1{text-wrap:balance}
 const $=id=>document.getElementById(id),c=$('c'),x=c.getContext('2d');
 const bloom=(n,c,core,w)=>'<svg width="30" height="39" viewBox="-27 -27 54 70" aria-hidden="true"><path d="M0 8Q-4 26 1 42" stroke="#6f9b76" stroke-width="3" fill="none"/><path d="M0 30q14-2 16-13q-13 0-16 13" fill="#8db98a"/>'+Array.from({length:n},(_,i)=>'<ellipse cy="-13" rx="'+w+'" ry="13" fill="'+c+'" stroke="#27364f33" transform="rotate('+i*360/n+')"/>').join('')+'<circle r="7" fill="'+core+'"/></svg>';
 // ===== EDIT YOUR WORDS HERE (keep the "quotes" around each line) =====
-const TITLE = "All Waves Lead to You";
-const NAME = "(Name)";
-const FROM = "@gaanggers";
-const BOTTLES = [
-  "One selfie from you and my whole brain stops working.",
-  "I love you more than yesterday, and yesterday was already a lot.",
-  "Every time my phone lights up, I hope it’s you.",
-  "i’m obsessed with you, but like, in a cute way.",
+const TITLE = "A Little Journey for You";
+const INTRO = [
+  "I've been keeping a few sweet thoughts about you, and I thought it was time to share them.",
+  "So, I placed them inside four little capsules and let them drift along this river.",
+  "Each one holds a little affection and a reminder of how special you are to me.",
+  "Ready to find them?"
 ];
+const CAPSULES = [
+  ["A Special Encounter", "Meeting you has been one of life's sweetest surprises."],
+  ["Our Little Moments", "I treasure every laugh, conversation, and memory we share."],
+  ["For My Favorite Girl", "I hope life always gives you the happiness and kindness you deserve."],
+  ["Always Appreciated", "Having you around makes my days brighter in ways you don't know."],
+];
+const LETTER_TITLE = "A Letter for Hindira";
 const LETTER = [
-  "You found every bottle, so here’s the part I was too shy to float down a river.",
-  "I don’t need grand days with you. The quiet, ordinary ones are enough, as long as you’re in them. When things get heavy, I want to be where you rest.",
-  "Thank you for being you. I’d choose you again, every time."
+  "Hey, Ra!",
+  "You made it to the end! I hope these little capsules brought a smile to your face.",
+  "I just want you to know how grateful I am to have you in my life. Your laughter, your stories, and all our little moments are things I genuinely cherish.",
+  "I hope your days are filled with happiness, your heart stays warm, and life treats you gently.",
+  "Thank you for being such a lovely part of my story. You're appreciated more than words can say.",
+  "Always cheering for you, Ra."
 ];
+const FROM = "Khaiz. ♡";
 // ===== no need to change anything below =====
-const pieces=[bloom(12,'#fffdf6','#f2c14e',4),bloom(8,'#b9a5e2','#6d55a8',6),bloom(5,'#8fb8ee','#f2c14e',9),bloom(6,'#d65a70','#8f2338',10)].map((f,i)=>[f,BOTTLES[i]]);
+const pieces=[bloom(12,'#fffdf6','#f2c14e',4),bloom(8,'#b9a5e2','#6d55a8',6),bloom(5,'#8fb8ee','#f2c14e',9),bloom(6,'#d65a70','#8f2338',10)].map((f,i)=>[f,CAPSULES[i]]);
 let level=0,W,H,state='wait',p,v,drag,misses=0,t=0;
 function size(){const r=c.getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;H=r.height;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0)}
 addEventListener('resize',size);size();
@@ -96,9 +105,9 @@ function hint(){$('hint').innerHTML='<div class="dots">'+[0,1,2,3].map(i=>'<i cl
 function steer(e){const r=c.getBoundingClientRect();aim=e.clientX-r.left}
 c.onpointerdown=c.onpointermove=steer;
 addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){aim=bx-60}if(e.key==='ArrowRight'){aim=bx+60}});
-function caught(){state='wait';const [f,line]=pieces[level];
-card('<p>'+f+'</p><p>'+line+'</p>',level<3?'Find the next bottle':'Put the letter together',()=>{level++;level<4?play():ending()})}
-function ending(){card('<p>Dear '+NAME+',</p>'+LETTER.map(l=>'<p>'+l+'</p>').join('')+'<p>With love,<br>'+FROM+'</p><p>'+pieces.map(a=>a[0]).join('')+'</p>','Play again',()=>{level=0;play()})}
+function caught(){state='wait';const [f,[name,line]]=pieces[level];
+card('<p>'+f+'</p><h2>'+name+'</h2><p>'+line+'</p>',level<3?'Find the next bottle':'Open the final letter',()=>{level++;level<4?play():ending()})}
+function ending(){card('<h2>'+LETTER_TITLE+'</h2>'+LETTER.map(l=>'<p>'+l+'</p>').join('')+'<p>With love,<br>'+FROM+'</p><p>'+pieces.map(a=>a[0]).join('')+'</p>','Play again',()=>{level=0;play()})}
 function oval(px,py,rx,ry,col,rot){x.fillStyle=col;x.beginPath();x.ellipse(px,py,rx,ry,rot||0,0,7);x.fill()}
 function shape(pts,col){x.fillStyle=col;x.beginPath();pts.forEach(n=>x.lineTo(n[0],n[1]));x.closePath();x.fill()}
 function scenery(){const n=Date.now(),g=x.createLinearGradient(0,0,W,0);g.addColorStop(0,'#4f8fae');g.addColorStop(.5,'#86c2d3');g.addColorStop(1,'#4f8fae');x.fillStyle=g;x.fillRect(0,0,W,H);
@@ -131,10 +140,10 @@ if(rocks){for(const r of rocks)rock(r);
 if(piece)bottle(piece.x,piece.y)}
 boat(state==='sail'?bx:W/2,by);
 requestAnimationFrame(loop)}
-card('<h1>'+TITLE+'</h1><p>Dear '+NAME+',<br>I’ve been meaning to tell you…</p><p>Whoosh. The wind took the rest. Now it’s floating downriver in four bottles.<br>Help me find them?</p>','Set sail',play);
+card('<h1>'+TITLE+'</h1>'+INTRO.map(l=>'<p>'+l+'</p>').join(''),'Start Sailing',play);
 loop();
 const openRoll=()=>{$('roll').hidden=true;$('card').className='unroll'};
 $('roll').onclick=openRoll;$('roll').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openRoll()}};
 </script>
 </body>
-</html>
+</html>F
